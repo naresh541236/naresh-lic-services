@@ -6,6 +6,7 @@ from urllib.parse import quote
 
 NAME = "Vempalla Naresh Reddy"
 PHONE = "8074759553"
+FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScsTT5w_R-NJL8BPCKMBYmnj7evhT-gvcxmnCmQyX2sZa7HLw/viewform"
 BASE = Path(__file__).resolve().parent
 
 # English title, Telugu title, English description, Telugu description
@@ -35,6 +36,7 @@ def page():
         <div><h3>{bi(en,te)}</h3><p>{bi(desc,tdesc)}</p>
         <a class="ask" href="https://wa.me/91{PHONE}?text={quote('Hello Naresh, I need help with '+en+'.')}" data-te="{quote('నమస్కారం నరేష్ గారు, '+te+' గురించి వివరాలు కావాలి.')}" target="_blank" rel="noopener noreferrer">{bi('Ask on WhatsApp','WhatsAppలో అడగండి')} ↗</a></div></article>"""
     phone = f'<a class="btn call" href="tel:+91{PHONE}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 7 2 3 5 3Z"/></svg> {PHONE[:5]} {PHONE[5:]}</a>'
+    enquiry = f'<a class="btn enquiry" href="{escape(FORM_URL)}" target="_blank" rel="noopener noreferrer">{bi("Enquiry Now","వివరాలు నమోదు చేయండి")} ↗</a>'
     chat = f'<a class="btn chat" target="_blank" rel="noopener noreferrer" data-te="{quote("నమస్కారం నరేష్ గారు, LIC పాలసీ గురించి మాట్లాడాలి.")}" href="https://wa.me/91{PHONE}?text=Hello%20Naresh%2C%20I%20have%20an%20LIC%20enquiry."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17a9.8 9.8 0 1 1 3 3l-5 2Z"/><path d="M8 7q0 8 9 9M8 7l2 3m7 6-3-2"/></svg>{bi("Chat on WhatsApp","WhatsApp చేయండి")}</a>'
     return '<style>'+CSS+'</style>'+f"""
 <div id="nr" lang="en">
@@ -45,12 +47,12 @@ def page():
 <div class="loc"><i></i>{bi('Khammam, Telangana','ఖమ్మం, తెలంగాణ')}</div>
 <h1>{bi('Life insurance for','మీ కుటుంబానికి')}<br><em>{bi('your family.','జీవిత బీమా.')}</em></h1>
 <p>{bi('Planning for your children or checking an existing LIC policy? Talk to Naresh in Telugu or English.','పిల్లల భవిష్యత్తు కోసం కొత్త పాలసీ కావాలా? ఉన్న పాలసీపై సందేహాలున్నాయా? నరేష్‌తో తెలుగులో లేదా ఇంగ్లీష్‌లో మాట్లాడండి.')}</p>
-<div class="actions">{chat}{phone}<a class="more" href="#services">{bi('Explore services','సేవలు చూడండి')} ↓</a></div></div>
+<div class="actions">{enquiry}{chat}{phone}<a class="more" href="#services">{bi('Explore services','సేవలు చూడండి')} ↓</a></div></div>
 <img class="family" alt="Family at home" src="{image(0)}"></div>
 <section id="services"><div class="row"><h2>{bi('How can I help?','మీకు ఏ సహాయం కావాలి?')}</h2><div class="tabs">
 {''.join(f'<button data-tab="{i}" aria-pressed="{str(i==0).lower()}">{bi(*pair)}</button>' for i,pair in enumerate([('All services','అన్నీ'),('New plans','కొత్త ప్లాన్లు'),('Policy support','పాలసీ సేవలు')]))}</div></div>
 <div class="cards">{cards}</div></section>
-<div id="contact"><div><h2>{bi('Talk to Naresh','నరేష్‌తో మాట్లాడండి')}</h2>{escape(NAME)} · Khammam</div><div class="actions">{phone}{chat}</div></div>
+<div id="contact"><div><h2>{bi('Talk to Naresh','నరేష్‌తో మాట్లాడండి')}</h2>{escape(NAME)} · Khammam</div><div class="actions">{enquiry}{phone}{chat}</div></div>
 <div class="note">{bi("Personal agent page. Benefits, revival and claims depend on policy terms and LIC’s assessment. Never send OTPs, bank details or identity documents over chat. Pay only through authorised channels.","ఇది ఏజెంట్ వ్యక్తిగత పేజీ. ప్రయోజనాలు, పునరుద్ధరణ, క్లెయిమ్‌లు పాలసీ నిబంధనలు, LIC పరిశీలనకు లోబడి ఉంటాయి. చాట్‌లో OTP, బ్యాంకు వివరాలు లేదా గుర్తింపు పత్రాలు పంపవద్దు. అధికారిక మార్గాల్లోనే చెల్లించండి.")} <a href="https://licindia.in/en/web/guest/policy-guidelines-helpline" target="_blank" rel="noopener">{bi('LIC guidelines','LIC మార్గదర్శకాలు')} ↗</a></div></div>
 """ + SCRIPT
 
@@ -104,7 +106,10 @@ body{margin:0}
 #nr[lang=te] :is(h1,h2,h3,em,.loc){letter-spacing:0;line-height:1.4;font-weight:600;font-style:normal}
 #nr[lang=te] h1{font-size:clamp(32px,3.6vw,56px)}
 #nr[lang=te] h2{font-size:30px}
-#nr .actions{flex-wrap:wrap}
+#nr .actions{flex-wrap:wrap;gap:12px}
+#nr .enquiry{background:#f5c564;color:#103d38}
+#nr .intro .more{flex-basis:100%;margin-top:6px}
+#nr .btn:focus-visible{outline:3px solid #2164a7;outline-offset:3px}
 @media(max-width:980px){
 #nr .links{display:none}
 #nr .cards{grid-template-columns:repeat(2,1fr)}
@@ -125,7 +130,10 @@ body{margin:0}
 #nr .row{margin:32px 0 18px;gap:16px}
 #nr .tabs button{font-size:12px;padding:9px 10px}
 #nr .tabs{gap:0}
-#nr .actions{gap:14px}
+#nr .actions{gap:10px;width:100%}
+#nr .actions .enquiry{flex-basis:100%}
+#nr .actions .btn{flex-grow:1;padding:12px 10px}
+#nr #contact .btn{flex-basis:100%}
 #nr .btn{font-size:14px;padding:12px 14px}
 #nr .more{font-size:13px}
 #nr #contact{padding:24px}
